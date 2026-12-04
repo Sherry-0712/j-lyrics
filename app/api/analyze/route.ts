@@ -4,23 +4,67 @@ import { MAX_LINES, MAX_LYRICS_CHARS } from '@/lib/analyzer/limits';
 import { bundled } from '@/lib/content';
 
 /**
- * POST /api/analyze  { lyrics, title?, artist? }  →  { result: AnalysisResult }
+ * POST /api/analyze  { lyrics, title?, artist? }  →  { result: AnalysisResult, provider }
  *
- * Environment:
- *   ANTHROPIC_API_KEY      required for AI analysis; without it the route answers 501 and the
- *                          page falls back to saving the lyrics unannotated
- *   ANTHROPIC_MODEL        optional, defaults to claude-sonnet-5-5
- *   ANALYZE_ACCESS_CODE    optional; when set, callers must send it in the x-access-code header,
- *                          so strangers cannot spend the API budget of a public deployment
+ * Uses the first AI provider that has a key:
+ *   ANTHROPIC_API_KEY (+ ANTHROPIC_MODEL, default claude-sonnet-5-5)
+ *   GEMINI_API_KEY    (+ GEMINI_MODEL, default gemini-flash-latest) — Google AI Studio has a free tier
+ * With neither, it answers 501 and the page analyses the lyrics in the browser instead
+ * (readings and word boundaries, no translation).
+ * ANALYZE_ACCESS_CODE, when set, must be sent in the x-access-code header.
+ * Errors the page should recover from by analysing in the browser: 501, 429 (quota), 502.
  */
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 
-const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5';
+class ProviderError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
+
+function anthropic(key: string): Complete {
+  const model = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5';
+  return async (system, prompt) => {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model, max_tokens: 16000, system, messages: [{ role: 'user', content: prompt }] }),
+    });
+    if (!res.ok) throw new ProviderError(`Anthropic ${res.status}`, res.status);
+    const data = (await res.json()) as { content?: { type: string; text?: string }[] };
+    return (data.content ?? []).map((c) => (c.type === 'text' ? c.text ?? '' : '')).join('');
+  };
+}
+
+function gemini(key: string): Complete {
+  const model = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+  return async (system, prompt) => {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
+      }),
+    });
+    if (!res.ok) throw new ProviderError(`Gemini ${res.status}`, res.status);
+    const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+    return (data.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('');
+  };
+}
 
 export async function POST(req: Request) {
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) return NextResponse.json({ error: '尚未設定 AI 分析' }, { status: 501 });
+  const provider = process.env.ANTHROPIC_API_KEY
+    ? { name: 'anthropic', complete: anthropic(process.env.ANTHROPIC_API_KEY) }
+    : process.env.GEMINI_API_KEY
+      ? { name: 'gemini', complete: gemini(process.env.GEMINI_API_KEY) }
+      : null;
+  if (!provider) return NextResponse.json({ error: '尚未設定 AI 分析' }, { status: 501 });
 
   const required = process.env.ANALYZE_ACCESS_CODE;
   if (required && req.headers.get('x-access-code') !== required) {
@@ -42,22 +86,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: `歌詞太長（上限 ${MAX_LINES} 句、${MAX_LYRICS_CHARS} 字）` }, { status: 413 });
   }
 
-  const complete: Complete = async (system, prompt) => {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 16000, system, messages: [{ role: 'user', content: prompt }] }),
-    });
-    if (!res.ok) throw new Error(`AI 服務回應 ${res.status}`);
-    const data = (await res.json()) as { content?: { type: string; text?: string }[] };
-    return (data.content ?? []).map((c) => (c.type === 'text' ? c.text ?? '' : '')).join('');
-  };
-
   try {
-    const result = await new LlmAnalyzer(complete, { words: bundled.words, grammar: bundled.grammar }).analyze({ lyrics, title, artist });
-    return NextResponse.json({ result });
+    const analyzer = new LlmAnalyzer(provider.complete, { words: bundled.words, grammar: bundled.grammar });
+    const result = await analyzer.analyze({ lyrics, title, artist });
+    return NextResponse.json({ result, provider: provider.name });
   } catch (e) {
     console.error('analyze failed', e);
-    return NextResponse.json({ error: 'AI 分析失敗，請稍後再試，或選「不用 AI，自己標註」' }, { status: 502 });
+    if (e instanceof ProviderError && e.status === 429) {
+      return NextResponse.json({ error: 'AI 免費額度暫時用完了' }, { status: 429 });
+    }
+    return NextResponse.json({ error: 'AI 分析失敗' }, { status: 502 });
   }
 }

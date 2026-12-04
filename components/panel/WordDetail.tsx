@@ -60,7 +60,7 @@ export function WordDetail({
           <rt>{word.reading}</rt>
         </ruby>
       </p>
-      <p className="pm">{word.meaning}</p>
+      <p className="pm">{word.meaning || <span className="mute">（還沒填意思，可以在這首歌的「編輯」頁補上）</span>}</p>
       <dl className="pd">
         <dt>原形</dt>
         <dd lang="ja">
@@ -93,9 +93,13 @@ export function WordDetail({
         </>
       )}
 
-      <h4>常見用法</h4>
-      <p lang="ja">{word.usage}</p>
-      <h4>例句</h4>
+      {word.usage && (
+        <>
+          <h4>常見用法</h4>
+          <p lang="ja">{word.usage}</p>
+        </>
+      )}
+      {word.examples.length > 0 && <h4>例句</h4>}
       {word.examples.map((ex, i) => (
         <div className="ex" key={i}>
           <p lang="ja">{ex.ja}</p>

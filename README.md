@@ -10,7 +10,7 @@
 | YouTube 跟唱 | 貼 YouTube 連結、手動對時（播放時每句按一下空白鍵、±0.1 秒微調）；播放時唱到的句子亮起、自動捲到中間、背景跟著換色；點時間跳到該句 |
 | 逐句學習 | 一次一句：原文 → 假名 → 翻譯 → 查字 → 學會；有對時的歌可「播放這句／重複這句」 |
 | 單字本 | 每首歌的單字本（一字一筆、列出所有出現句）、全站單字本、接觸與熟悉分開統計 |
-| 上傳歌詞 | 貼上或開 TXT → AI 分句、標假名、翻譯、標 JLPT 單字與文法 → 檢查修改 → 存到我的歌曲 |
+| 上傳歌詞 | 貼上或開 TXT → AI 分句、標假名、翻譯、標 JLPT 單字與文法 → 檢查修改 → 存到我的歌曲。沒有 AI 或免費額度用完時，自動改用瀏覽器內的免費分析（kuromoji.js：假名、分詞、原形、常見文法；翻譯需自己補） |
 | 個人化 | 學習儀表板、依自評程度與已熟悉單字推薦歌曲、間隔重複複習（單字＋文法）、單字測驗 |
 
 學習進度、收藏、對時和上傳的歌都存在使用者自己的瀏覽器（localStorage），所以目前**不需要資料庫**。
@@ -52,9 +52,12 @@ git push -u origin main
 
 | 名稱 | 必填 | 說明 |
 | --- | --- | --- |
-| `ANTHROPIC_API_KEY` | 要用 AI 分析才需要 | 在 https://console.anthropic.com 建立。沒填時上傳功能仍可用，但要手動標註 |
+| `GEMINI_API_KEY` | 擇一，免費 | 在 https://aistudio.google.com 建立。免費方案有每日次數上限，送出的內容會被 Google 用於改善產品 |
+| `ANTHROPIC_API_KEY` | 擇一，付費 | 在 https://console.anthropic.com 建立。兩個都填時優先用這個 |
 | `ANALYZE_ACCESS_CODE` | 建議 | 自訂一組存取碼；上傳頁要輸入它才能呼叫 AI，避免陌生人用掉你的額度 |
-| `ANTHROPIC_MODEL` | 否 | 預設 `claude-sonnet-5-5` |
+| `GEMINI_MODEL` / `ANTHROPIC_MODEL` | 否 | 預設 `gemini-flash-latest`／`claude-sonnet-5-5` |
+
+兩個 AI 金鑰都不填也可以：上傳時會在使用者的瀏覽器裡用 kuromoji.js 免費分析（字典約 12 MB，從 jsDelivr 載入一次後由瀏覽器快取）。
 | `NEXT_PUBLIC_SITE_URL` | 否 | 正式網址，用於 sitemap |
 
 4. Deploy。完成後會得到 `https://j-lyrics-xxx.vercel.app`。

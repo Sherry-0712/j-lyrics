@@ -1,14 +1,17 @@
 'use client';
 
 import { useState } from 'react';
-import { reconcileWithLibrary } from '@/lib/analyzer/normalize';
+import { loadTokenizer } from '@/lib/analyzer/kuromoji';
+import { newSongSlug } from '@/lib/analyzer/llm';
+import { morphAnalyze } from '@/lib/analyzer/morph';
+import { normalizeAnalysis, reconcileWithLibrary } from '@/lib/analyzer/normalize';
 import { PlainAnalyzer } from '@/lib/analyzer/plain';
 import type { AnalysisResult } from '@/lib/analyzer/types';
 import { MAX_LINES, MAX_LYRICS_CHARS } from '@/lib/analyzer/limits';
 import { useContent } from '../providers/ContentProvider';
 import { SongEditor } from './SongEditor';
 
-type Step = { kind: 'input' } | { kind: 'busy' } | { kind: 'edit'; result: AnalysisResult; ai: boolean };
+type Step = { kind: 'input' } | { kind: 'busy'; label: string } | { kind: 'edit'; result: AnalysisResult; ai: boolean };
 
 /**
  * Paste lyrics (or open a .txt file), let the AI annotate them, review, and save.
@@ -35,36 +38,55 @@ export function UploadView() {
     if (!title) setTitle(file.name.replace(/\.txt$/i, ''));
   };
 
+  const dict = { words: catalog.words, grammar: catalog.grammar };
+  const meta = () => ({ slug: newSongSlug(), title: title.trim() || '未命名歌曲', artist: artist.trim() });
+
+  /** Free analysis in the browser: readings, word boundaries, common grammar; no translation. */
+  const analyzeInBrowser = async (reason?: string) => {
+    setStep({ kind: 'busy', label: '載入日文分析工具（第一次約需 5–20 秒）…' });
+    try {
+      const tokenize = await loadTokenizer();
+      const r = normalizeAnalysis(morphAnalyze(lyrics, tokenize), lyrics, meta(), dict);
+      const warnings = [
+        ...(reason ? [reason] : []),
+        '已自動標上假名、分詞與常見文法。中文翻譯和新單字的意思請自己補上；字典裡已有的單字會帶出意思與 JLPT 等級。',
+        '歌詞特有的讀音（例如「運命」唱作「さだめ」）無法自動判斷，請對照歌曲修改。',
+      ];
+      setStep({ kind: 'edit', result: reconcileWithLibrary({ ...r, warnings }, library.words), ai: false });
+    } catch (e) {
+      const result = await new PlainAnalyzer(dict).analyze({ lyrics, title, artist });
+      setStep({ kind: 'edit', result: { ...result, warnings: [e instanceof Error ? e.message : '分析工具載入失敗', ...result.warnings] }, ai: false });
+    }
+  };
+
   const analyze = async () => {
     setError(null);
-    setStep({ kind: 'busy' });
+    setStep({ kind: 'busy', label: 'AI 分析中，約需 20–60 秒…' });
+    let res: Response;
     try {
-      const res = await fetch('/api/analyze', {
+      res = await fetch('/api/analyze', {
         method: 'POST',
         headers: { 'content-type': 'application/json', ...(code ? { 'x-access-code': code } : {}) },
         body: JSON.stringify({ lyrics, title, artist }),
       });
-      if (res.status === 501) {
-        const result = await new PlainAnalyzer({ words: catalog.words, grammar: catalog.grammar }).analyze({ lyrics, title, artist });
-        return setStep({ kind: 'edit', result, ai: false });
-      }
-      const body = (await res.json().catch(() => ({}))) as { result?: AnalysisResult; error?: string };
-      if (res.status === 401) {
-        setNeedCode(true);
-        setStep({ kind: 'input' });
-        return setError(body.error ?? '請輸入存取碼');
-      }
-      if (!res.ok || !body.result) throw new Error(body.error ?? `分析失敗（${res.status}）`);
-      setStep({ kind: 'edit', result: reconcileWithLibrary(body.result, library.words), ai: true });
-    } catch (e) {
-      setStep({ kind: 'input' });
-      setError(e instanceof Error ? e.message : '分析失敗，請稍後再試');
+    } catch {
+      return analyzeInBrowser('連不上 AI 分析，已改用瀏覽器內的免費分析。');
     }
-  };
-
-  const skipAi = async () => {
-    const result = await new PlainAnalyzer({ words: catalog.words, grammar: catalog.grammar }).analyze({ lyrics, title, artist });
-    setStep({ kind: 'edit', result, ai: false });
+    const body = (await res.json().catch(() => ({}))) as { result?: AnalysisResult; error?: string };
+    if (res.ok && body.result) {
+      return setStep({ kind: 'edit', result: reconcileWithLibrary(body.result, library.words), ai: true });
+    }
+    if (res.status === 401) {
+      setNeedCode(true);
+      setStep({ kind: 'input' });
+      return setError(body.error ?? '請輸入存取碼');
+    }
+    if (res.status === 501) return analyzeInBrowser();
+    if (res.status === 429 || res.status >= 500) {
+      return analyzeInBrowser(`${body.error ?? 'AI 分析暫時無法使用'}，已改用瀏覽器內的免費分析。`);
+    }
+    setStep({ kind: 'input' });
+    setError(body.error ?? `分析失敗（${res.status}）`);
   };
 
   if (step.kind === 'edit') {
@@ -79,7 +101,7 @@ export function UploadView() {
             <p className="mute">
               {step.ai
                 ? 'AI 標註可能有錯，尤其是歌詞特有的讀音。請看過每一句，有問題就點「編輯」修改。'
-                : '這個網站還沒設定 AI 分析，歌詞先以原文保存；你可以逐句加上假名、單字和翻譯。'}
+                : '已在你的瀏覽器裡自動分析（免費、不經過伺服器）。請補上翻譯，並檢查讀音和單字。'}
             </p>
           </div>
         </section>
@@ -92,7 +114,9 @@ export function UploadView() {
     <section className="band">
       <div className="wrap upload">
         <h1 className="page-title">上傳歌詞</h1>
-        <p className="mute">貼上日文歌詞，AI 會分句、標假名、翻譯成繁體中文，並標出 JLPT 單字與文法。結果只存在你的瀏覽器。</p>
+        <p className="mute">
+          貼上日文歌詞，AI 會分句、標假名、翻譯成繁體中文，並標出 JLPT 單字與文法。沒有設定 AI 時，會改用瀏覽器內的免費分析（自動標假名、分詞與常見文法，翻譯要自己補）。結果只存在你的瀏覽器。
+        </p>
         <div className="ed-meta">
           <label>
             歌名
@@ -125,10 +149,10 @@ export function UploadView() {
         {error && <p className="err">{error}</p>}
         <div className="row">
           <button type="button" className="btn pri" disabled={!lyrics.trim() || tooLong || step.kind === 'busy'} onClick={analyze}>
-            {step.kind === 'busy' ? 'AI 分析中，約需 20–60 秒…' : '開始分析'}
+            {step.kind === 'busy' ? step.label : '開始分析'}
           </button>
-          <button type="button" className="btn" disabled={!lyrics.trim() || tooLong || step.kind === 'busy'} onClick={skipAi}>
-            不用 AI，自己標註
+          <button type="button" className="btn" disabled={!lyrics.trim() || tooLong || step.kind === 'busy'} onClick={() => void analyzeInBrowser()}>
+            不用 AI（免費、只標假名）
           </button>
         </div>
         <p className="note">請只上傳你有權使用的歌詞，例如自己創作的作品，或供個人學習使用的內容。</p>
