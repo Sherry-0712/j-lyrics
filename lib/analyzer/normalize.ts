@@ -3,11 +3,14 @@ import { isText, surface } from '../ruby';
 import type { Example, GrammarPoint, GrammarSpan, JlptLevel, LyricLine, Song, Token, Word } from '../types';
 import type { AnalysisResult } from './types';
 
-/** What a model (or any analyzer) is asked to return; every field is checked before use. */
+/**
+ * What a model (or any analyzer) is asked to return. It comes from outside the app,
+ * so every field is typed `unknown` and checked before use.
+ */
 export interface RawAnalysis {
   lines?: { tokens?: unknown[]; zh?: unknown; grammar?: unknown[] }[];
-  words?: Record<string, Partial<Word>>;
-  grammar?: Record<string, Partial<GrammarPoint>>;
+  words?: Record<string, Record<string, unknown>>;
+  grammar?: Record<string, Record<string, unknown>>;
 }
 
 export interface Dictionary {
