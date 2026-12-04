@@ -159,3 +159,28 @@ export function morphAnalyze(lyrics: string, tokenize: Tokenize): RawAnalysis {
   });
   return { lines, words };
 }
+
+/**
+ * Same as morphAnalyze, for a tokenizer that answers in batches (a Web Worker).
+ * A first pass records every string it needs (lyric phrases, then dictionary forms of
+ * the words found), fetches them together, and runs again until nothing is missing.
+ */
+export async function morphAnalyzeAsync(
+  lyrics: string,
+  tokenizeMany: (texts: string[]) => Promise<IpadicToken[][]>,
+): Promise<RawAnalysis> {
+  const cache = new Map<string, IpadicToken[]>();
+  for (let pass = 0; pass < 4; pass++) {
+    const missing = new Set<string>();
+    const result = morphAnalyze(lyrics, (s) => {
+      const hit = cache.get(s);
+      if (!hit) missing.add(s);
+      return hit ?? [];
+    });
+    if (!missing.size) return result;
+    const texts = [...missing];
+    const tokens = await tokenizeMany(texts);
+    texts.forEach((t, i) => cache.set(t, tokens[i] ?? []));
+  }
+  return morphAnalyze(lyrics, (s) => cache.get(s) ?? []);
+}

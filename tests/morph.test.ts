@@ -58,3 +58,15 @@ test('spaces, grammar spans and dictionary reuse survive normalisation', () => {
   assert.deepEqual(r.song.lines[1].grammar, [{ id: 'mae_ni', from: 0, to: 1 }]);
   assert.ok(r.song.lines[1].sectionStart);
 });
+
+test('batch tokenizer gives the same result in a few round trips', async () => {
+  const { morphAnalyzeAsync, morphAnalyze } = await import('../lib/analyzer/morph');
+  let calls = 0;
+  const many = async (texts: string[]) => {
+    calls++;
+    return texts.map(tokenize);
+  };
+  const lyrics = '忘れたいのに 涙が\n言えなかった言葉が';
+  assert.deepEqual(await morphAnalyzeAsync(lyrics, many), morphAnalyze(lyrics, tokenize));
+  assert.ok(calls <= 2, `${calls} round trips`);
+});

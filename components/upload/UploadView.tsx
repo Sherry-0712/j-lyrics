@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { loadTokenizer } from '@/lib/analyzer/kuromoji';
+import { tokenizeMany } from '@/lib/analyzer/kuromoji';
 import { newSongSlug } from '@/lib/analyzer/llm';
-import { morphAnalyze } from '@/lib/analyzer/morph';
+import { morphAnalyzeAsync } from '@/lib/analyzer/morph';
 import { normalizeAnalysis, reconcileWithLibrary } from '@/lib/analyzer/normalize';
 import { PlainAnalyzer } from '@/lib/analyzer/plain';
 import type { AnalysisResult } from '@/lib/analyzer/types';
@@ -43,10 +43,9 @@ export function UploadView() {
 
   /** Free analysis in the browser: readings, word boundaries, common grammar; no translation. */
   const analyzeInBrowser = async (reason?: string) => {
-    setStep({ kind: 'busy', label: '載入日文分析工具（第一次約需 5–20 秒）…' });
+    setStep({ kind: 'busy', label: '分析中（第一次要下載日文字典，約 10–30 秒）…' });
     try {
-      const tokenize = await loadTokenizer();
-      const r = normalizeAnalysis(morphAnalyze(lyrics, tokenize), lyrics, meta(), dict);
+      const r = normalizeAnalysis(await morphAnalyzeAsync(lyrics, tokenizeMany), lyrics, meta(), dict);
       const warnings = [
         ...(reason ? [reason] : []),
         '已自動標上假名、分詞與常見文法。中文翻譯和新單字的意思請自己補上；字典裡已有的單字會帶出意思與 JLPT 等級。',
