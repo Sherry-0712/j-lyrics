@@ -1,0 +1,115 @@
+{
+  "slug": "furusato",
+  "title": "ふるさと",
+  "titleReading": "ふるさと",
+  "artist": "文部省唱歌",
+  "credit": "高野辰之 作詞・岡野貞一 作曲（收錄第一、三段）",
+  "year": 1914,
+  "source": "public-domain",
+  "cover": {
+    "from": "#7fa7b8",
+    "to": "#3d5a46",
+    "glyph": "郷"
+  },
+  "youtubeId": null,
+  "offsetMs": 0,
+  "lines": [
+    {
+      "tokens": [
+        { "r": "{兎|うさぎ}", "w": "usagi" },
+        { "r": "{追|お}いし", "w": "ou" },
+        { "sp": true },
+        { "r": "かの", "w": "kano" },
+        { "r": "{山|やま}", "w": "yama" }
+      ],
+      "zh": "曾追逐野兔的那座山",
+      "startMs": null,
+      "grammar": [{ "id": "bungo_shi", "from": 1, "to": 1 }]
+    },
+    {
+      "tokens": [
+        { "r": "{小鮒|こぶな}", "w": "kobuna" },
+        { "r": "{釣|つ}りし", "w": "tsuru" },
+        { "sp": true },
+        { "r": "かの", "w": "kano" },
+        { "r": "{川|かわ}", "w": "kawa" }
+      ],
+      "zh": "曾釣小鯽魚的那條河",
+      "startMs": null,
+      "grammar": [{ "id": "bungo_shi", "from": 1, "to": 1 }]
+    },
+    {
+      "tokens": [
+        { "r": "{夢|ゆめ}", "w": "yume" },
+        { "r": "は" },
+        { "r": "{今|いま}", "w": "ima" },
+        { "r": "も" },
+        { "sp": true },
+        { "r": "めぐりて", "w": "meguru" }
+      ],
+      "zh": "至今仍在夢裡縈繞",
+      "startMs": null,
+      "grammar": []
+    },
+    {
+      "tokens": [
+        { "r": "{忘|わす}れがたき", "w": "wasureru" },
+        { "sp": true },
+        { "r": "{故郷|ふるさと}", "w": "furusato", "ateji": true }
+      ],
+      "zh": "令人難以忘懷的故鄉",
+      "startMs": null,
+      "grammar": [{ "id": "gatai", "from": 0, "to": 0 }]
+    },
+    {
+      "tokens": [
+        { "r": "{志|こころざし}", "w": "kokorozashi" },
+        { "r": "を" },
+        { "sp": true },
+        { "r": "はたして", "w": "hatasu" }
+      ],
+      "zh": "待我實現了志向",
+      "sectionStart": true,
+      "startMs": null,
+      "grammar": []
+    },
+    {
+      "tokens": [
+        { "r": "いつ", "w": "itsu" },
+        { "r": "の" },
+        { "r": "{日|ひ}", "w": "hi" },
+        { "r": "に" },
+        { "r": "か" },
+        { "sp": true },
+        { "r": "{帰|かえ}らん", "w": "kaeru" }
+      ],
+      "zh": "總有一天，我會回去吧",
+      "startMs": null,
+      "grammar": [{ "id": "ran", "from": 6, "to": 6 }]
+    },
+    {
+      "tokens": [
+        { "r": "{山|やま}", "w": "yama" },
+        { "r": "は" },
+        { "r": "{青|あお}き", "w": "aoi" },
+        { "sp": true },
+        { "r": "{故郷|ふるさと}", "w": "furusato", "ateji": true }
+      ],
+      "zh": "青山環抱的故鄉",
+      "startMs": null,
+      "grammar": [{ "id": "bungo_ki", "from": 2, "to": 2 }]
+    },
+    {
+      "tokens": [
+        { "r": "{水|みず}", "w": "mizu" },
+        { "r": "は" },
+        { "r": "{清|きよ}き", "w": "kiyoi" },
+        { "sp": true },
+        { "r": "{故郷|ふるさと}", "w": "furusato", "ateji": true }
+      ],
+      "zh": "流水清澈的故鄉",
+      "startMs": null,
+      "grammar": [{ "id": "bungo_ki", "from": 2, "to": 2 }]
+    }
+  ]
+}

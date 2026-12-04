@@ -1,0 +1,128 @@
+{
+  "slug": "haru",
+  "title": "春が来た",
+  "titleReading": "はるがきた",
+  "artist": "文部省唱歌",
+  "credit": "高野辰之 作詞・岡野貞一 作曲",
+  "year": 1910,
+  "source": "public-domain",
+  "cover": {
+    "from": "#f2b8c0",
+    "to": "#8fb58a",
+    "glyph": "春"
+  },
+  "youtubeId": null,
+  "offsetMs": 0,
+  "lines": [
+    {
+      "tokens": [
+        { "r": "{春|はる}", "w": "haru" },
+        { "r": "が" },
+        { "r": "{来|き}た", "w": "kuru" },
+        { "sp": true },
+        { "r": "{春|はる}", "w": "haru" },
+        { "r": "が" },
+        { "r": "{来|き}た", "w": "kuru" },
+        { "sp": true },
+        { "r": "どこ", "w": "doko" },
+        { "r": "に" },
+        { "r": "{来|き}た", "w": "kuru" }
+      ],
+      "zh": "春天來了，春天來了，來到了哪裡？",
+      "startMs": null,
+      "grammar": [{ "id": "ta", "from": 2, "to": 2 }, { "id": "ni_place", "from": 9, "to": 9 }]
+    },
+    {
+      "tokens": [
+        { "r": "{山|やま}", "w": "yama" },
+        { "r": "に" },
+        { "r": "{来|き}た", "w": "kuru" },
+        { "sp": true },
+        { "r": "{里|さと}", "w": "sato" },
+        { "r": "に" },
+        { "r": "{来|き}た", "w": "kuru" },
+        { "sp": true },
+        { "r": "{野|の}", "w": "no" },
+        { "r": "にも" },
+        { "r": "{来|き}た", "w": "kuru" }
+      ],
+      "zh": "來到了山上，來到了村裡，也來到了原野",
+      "startMs": null,
+      "grammar": [{ "id": "ni_place", "from": 1, "to": 1 }, { "id": "nimo", "from": 9, "to": 9 }]
+    },
+    {
+      "tokens": [
+        { "r": "{花|はな}", "w": "hana" },
+        { "r": "が" },
+        { "r": "さく", "w": "saku" },
+        { "sp": true },
+        { "r": "{花|はな}", "w": "hana" },
+        { "r": "が" },
+        { "r": "さく", "w": "saku" },
+        { "sp": true },
+        { "r": "どこ", "w": "doko" },
+        { "r": "に" },
+        { "r": "さく", "w": "saku" }
+      ],
+      "zh": "花兒開，花兒開，開在哪裡？",
+      "sectionStart": true,
+      "startMs": null,
+      "grammar": [{ "id": "ni_place", "from": 9, "to": 9 }]
+    },
+    {
+      "tokens": [
+        { "r": "{山|やま}", "w": "yama" },
+        { "r": "に" },
+        { "r": "さく", "w": "saku" },
+        { "sp": true },
+        { "r": "{里|さと}", "w": "sato" },
+        { "r": "に" },
+        { "r": "さく", "w": "saku" },
+        { "sp": true },
+        { "r": "{野|の}", "w": "no" },
+        { "r": "にも" },
+        { "r": "さく", "w": "saku" }
+      ],
+      "zh": "開在山上，開在村裡，也開在原野",
+      "startMs": null,
+      "grammar": [{ "id": "nimo", "from": 9, "to": 9 }]
+    },
+    {
+      "tokens": [
+        { "r": "{鳥|とり}", "w": "tori" },
+        { "r": "が" },
+        { "r": "なく", "w": "naku" },
+        { "sp": true },
+        { "r": "{鳥|とり}", "w": "tori" },
+        { "r": "が" },
+        { "r": "なく", "w": "naku" },
+        { "sp": true },
+        { "r": "どこ", "w": "doko" },
+        { "r": "で" },
+        { "r": "なく", "w": "naku" }
+      ],
+      "zh": "鳥兒啼，鳥兒啼，在哪裡啼？",
+      "sectionStart": true,
+      "startMs": null,
+      "grammar": [{ "id": "de_place", "from": 9, "to": 9 }]
+    },
+    {
+      "tokens": [
+        { "r": "{山|やま}", "w": "yama" },
+        { "r": "で" },
+        { "r": "なく", "w": "naku" },
+        { "sp": true },
+        { "r": "{里|さと}", "w": "sato" },
+        { "r": "で" },
+        { "r": "なく", "w": "naku" },
+        { "sp": true },
+        { "r": "{野|の}", "w": "no" },
+        { "r": "でも" },
+        { "r": "なく", "w": "naku" }
+      ],
+      "zh": "在山上啼，在村裡啼，也在原野啼",
+      "startMs": null,
+      "grammar": [{ "id": "de_place", "from": 1, "to": 1 }, { "id": "nimo", "from": 9, "to": 9 }]
+    }
+  ]
+}

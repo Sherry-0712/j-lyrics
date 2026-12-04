@@ -1,0 +1,136 @@
+{
+  "slug": "kaerimichi",
+  "title": "帰り道のメロディー",
+  "titleReading": "かえりみちのメロディー",
+  "artist": "月見坂ユキ",
+  "credit": "虛構示範歌曲・原創歌詞",
+  "year": null,
+  "source": "original",
+  "cover": {
+    "from": "#e9a07a",
+    "to": "#7f5a8c",
+    "glyph": "帰"
+  },
+  "youtubeId": null,
+  "offsetMs": 0,
+  "lines": [
+    {
+      "tokens": [
+        { "r": "{夕|ゆう}{焼|や}け", "w": "yuuyake" },
+        { "r": "の" },
+        { "r": "{帰|かえ}り{道|みち}", "w": "kaerimichi" },
+        { "r": "で" },
+        { "sp": true },
+        { "r": "{君|きみ}", "w": "kimi" },
+        { "r": "の" },
+        { "r": "{声|こえ}", "w": "koe" },
+        { "r": "を" },
+        { "r": "{思|おも}い{出|だ}す", "w": "omoidasu" }
+      ],
+      "zh": "在晚霞染紅的回家路上，想起你的聲音",
+      "startMs": null,
+      "grammar": [{ "id": "de_place", "from": 3, "to": 3 }]
+    },
+    {
+      "tokens": [
+        { "r": "「" },
+        { "r": "また", "w": "mata" },
+        { "r": "{明日|あした}", "w": "ashita" },
+        { "r": "ね" },
+        { "r": "」" },
+        { "r": "って" },
+        { "sp": true },
+        { "r": "{笑|わら}ってた", "w": "warau" },
+        { "r": "ね" }
+      ],
+      "zh": "你笑著說了一句「明天見喔」",
+      "startMs": null,
+      "grammar": [{ "id": "tte", "from": 5, "to": 5 }, { "id": "te_iru", "from": 7, "to": 7 }]
+    },
+    {
+      "tokens": [
+        { "r": "{言|い}えなかった", "w": "iu" },
+        { "r": "{言葉|ことば}", "w": "kotoba" },
+        { "r": "が" },
+        { "sp": true },
+        { "r": "{胸|むね}", "w": "mune" },
+        { "r": "の" },
+        { "r": "{中|なか}", "w": "naka" },
+        { "r": "で" },
+        { "r": "{揺|ゆ}れてる", "w": "yureru" }
+      ],
+      "zh": "沒能說出口的話語，在胸口裡搖晃著",
+      "startMs": null,
+      "grammar": [{ "id": "nakatta", "from": 0, "to": 0 }, { "id": "te_iru", "from": 8, "to": 8 }]
+    },
+    {
+      "tokens": [
+        { "r": "{忘|わす}れたい", "w": "wasureru" },
+        { "r": "のに" },
+        { "sp": true },
+        { "r": "{忘|わす}れられない", "w": "wasureru" }
+      ],
+      "zh": "明明想忘記，卻怎麼也忘不了",
+      "startMs": null,
+      "grammar": [{ "id": "tai", "from": 0, "to": 0 }, { "id": "noni", "from": 1, "to": 1 }, { "id": "rarenai", "from": 3, "to": 3 }]
+    },
+    {
+      "tokens": [
+        { "r": "{運命|さだめ}", "w": "unmei", "ateji": true },
+        { "r": "なんて" },
+        { "sp": true },
+        { "r": "{信|しん}じてなかった", "w": "shinjiru" },
+        { "r": "けど" }
+      ],
+      "zh": "雖然我從來不相信什麼命運",
+      "sectionStart": true,
+      "startMs": null,
+      "grammar": [{ "id": "nante", "from": 1, "to": 1 }, { "id": "nakatta", "from": 3, "to": 3 }, { "id": "kedo", "from": 4, "to": 4 }]
+    },
+    {
+      "tokens": [
+        { "r": "{君|きみ}", "w": "kimi" },
+        { "r": "に" },
+        { "r": "{会|あ}えて", "w": "au" },
+        { "sp": true },
+        { "r": "{少|すこ}し", "w": "sukoshi" },
+        { "r": "だけ", "w": "dake" },
+        { "r": "{変|か}わった", "w": "kawaru" },
+        { "r": "んだ" }
+      ],
+      "zh": "因為遇見了你，我稍微改變了一點",
+      "startMs": null,
+      "grammar": [{ "id": "te_reason", "from": 2, "to": 2 }, { "id": "nda", "from": 7, "to": 7 }]
+    },
+    {
+      "tokens": [
+        { "r": "{涙|なみだ}", "w": "namida" },
+        { "r": "が" },
+        { "r": "こぼれちゃう", "w": "koboreru" },
+        { "r": "{前|まえ}", "w": "mae" },
+        { "r": "に" },
+        { "sp": true },
+        { "r": "{空|そら}", "w": "sora" },
+        { "r": "を" },
+        { "r": "{見|み}{上|あ}げよう", "w": "miageru" }
+      ],
+      "zh": "在眼淚掉下來之前，抬頭仰望天空吧",
+      "startMs": null,
+      "grammar": [{ "id": "chau", "from": 2, "to": 2 }, { "id": "mae_ni", "from": 3, "to": 4 }, { "id": "you", "from": 8, "to": 8 }]
+    },
+    {
+      "tokens": [
+        { "r": "この", "w": "kono" },
+        { "r": "メロディー", "w": "merodii" },
+        { "r": "を" },
+        { "sp": true },
+        { "r": "{君|きみ}", "w": "kimi" },
+        { "r": "に" },
+        { "r": "{届|とど}けたい", "w": "todokeru" }
+      ],
+      "zh": "想把這段旋律傳達給你",
+      "startMs": null,
+      "grammar": [{ "id": "tai", "from": 6, "to": 6 }]
+    }
+  ]
+}

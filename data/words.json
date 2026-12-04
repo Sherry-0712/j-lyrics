@@ -1,0 +1,844 @@
+{
+  "haru": {
+    "id": "haru",
+    "lemma": "春",
+    "reading": "はる",
+    "meaning": "春天",
+    "pos": "名詞",
+    "jlpt": "N5",
+    "usage": "春休み（春假）、春が来る（春天來臨）",
+    "examples": [
+      {
+        "ja": "春になると、桜が咲く。",
+        "zh": "一到春天，櫻花就開。"
+      }
+    ]
+  },
+  "kuru": {
+    "id": "kuru",
+    "lemma": "来る",
+    "reading": "くる",
+    "meaning": "來",
+    "pos": "動詞（カ行變格）",
+    "jlpt": "N5",
+    "usage": "不規則動詞：来ない（こない）、来ます（きます）、来た（きた）。",
+    "examples": [
+      {
+        "ja": "友達が家に来た。",
+        "zh": "朋友來我家了。"
+      }
+    ]
+  },
+  "doko": {
+    "id": "doko",
+    "lemma": "どこ",
+    "reading": "どこ",
+    "meaning": "哪裡",
+    "pos": "代名詞",
+    "jlpt": "N5",
+    "usage": "どこに行く？（去哪裡？）",
+    "examples": [
+      {
+        "ja": "トイレはどこですか。",
+        "zh": "廁所在哪裡？"
+      }
+    ]
+  },
+  "yama": {
+    "id": "yama",
+    "lemma": "山",
+    "reading": "やま",
+    "meaning": "山",
+    "pos": "名詞",
+    "jlpt": "N5",
+    "usage": "山に登る（爬山）",
+    "examples": [
+      {
+        "ja": "週末、山に行った。",
+        "zh": "週末去了山上。"
+      }
+    ]
+  },
+  "sato": {
+    "id": "sato",
+    "lemma": "里",
+    "reading": "さと",
+    "meaning": "鄉村、村落；故鄉",
+    "pos": "名詞",
+    "jlpt": "N1",
+    "usage": "里帰り（返鄉、回娘家）",
+    "examples": [
+      {
+        "ja": "夏休みは里に帰る。",
+        "zh": "暑假要回鄉下。"
+      }
+    ]
+  },
+  "no": {
+    "id": "no",
+    "lemma": "野",
+    "reading": "の",
+    "meaning": "原野",
+    "pos": "名詞",
+    "jlpt": null,
+    "usage": "單獨使用較古雅，現代多說「野原（のはら）」。",
+    "examples": [
+      {
+        "ja": "野に咲く花",
+        "zh": "開在原野上的花"
+      }
+    ]
+  },
+  "hana": {
+    "id": "hana",
+    "lemma": "花",
+    "reading": "はな",
+    "meaning": "花",
+    "pos": "名詞",
+    "jlpt": "N5",
+    "usage": "花が咲く（花開）、花見（賞花）",
+    "examples": [
+      {
+        "ja": "きれいな花ですね。",
+        "zh": "好漂亮的花呢。"
+      }
+    ]
+  },
+  "saku": {
+    "id": "saku",
+    "lemma": "咲く",
+    "reading": "さく",
+    "meaning": "（花）開",
+    "pos": "動詞（五段）",
+    "jlpt": "N4",
+    "usage": "主語通常是花：花が咲く。這首歌用平假名寫作「さく」。",
+    "examples": [
+      {
+        "ja": "庭のバラが咲いた。",
+        "zh": "院子裡的玫瑰開了。"
+      }
+    ]
+  },
+  "tori": {
+    "id": "tori",
+    "lemma": "鳥",
+    "reading": "とり",
+    "meaning": "鳥",
+    "pos": "名詞",
+    "jlpt": "N5",
+    "usage": "小鳥（ことり，小鳥）",
+    "examples": [
+      {
+        "ja": "鳥が空を飛んでいる。",
+        "zh": "鳥在天上飛。"
+      }
+    ]
+  },
+  "naku": {
+    "id": "naku",
+    "lemma": "鳴く",
+    "reading": "なく",
+    "meaning": "（鳥、蟲、動物）啼叫",
+    "pos": "動詞（五段）",
+    "jlpt": "N3",
+    "usage": "歌詞寫作「なく」，要靠上下文判斷：主語是鳥，所以是「鳴く（啼叫）」，不是「泣く（哭）」。",
+    "examples": [
+      {
+        "ja": "夜、虫が鳴いている。",
+        "zh": "夜裡蟲在鳴叫。"
+      }
+    ]
+  },
+  "usagi": {
+    "id": "usagi",
+    "lemma": "兎",
+    "reading": "うさぎ",
+    "meaning": "兔子",
+    "pos": "名詞",
+    "jlpt": "N3",
+    "usage": "現代多寫作「うさぎ」或「ウサギ」。",
+    "examples": [
+      {
+        "ja": "うさぎを飼っている。",
+        "zh": "我有養兔子。"
+      }
+    ]
+  },
+  "ou": {
+    "id": "ou",
+    "lemma": "追う",
+    "reading": "おう",
+    "meaning": "追趕；追求",
+    "pos": "動詞（五段）",
+    "jlpt": "N3",
+    "usage": "夢を追う（追夢）",
+    "examples": [
+      {
+        "ja": "夢を追って東京に来た。",
+        "zh": "為了追夢來到東京。"
+      }
+    ]
+  },
+  "kano": {
+    "id": "kano",
+    "lemma": "かの",
+    "reading": "かの",
+    "meaning": "那個（文語）",
+    "pos": "連體詞",
+    "jlpt": null,
+    "usage": "文語，相當於現代的「あの」。",
+    "examples": [
+      {
+        "ja": "かの有名な作家",
+        "zh": "那位有名的作家"
+      }
+    ]
+  },
+  "kobuna": {
+    "id": "kobuna",
+    "lemma": "小鮒",
+    "reading": "こぶな",
+    "meaning": "小鯽魚",
+    "pos": "名詞",
+    "jlpt": null,
+    "usage": "「小」＋「鮒（ふな，鯽魚）」。",
+    "examples": [
+      {
+        "ja": "川で小鮒を釣った。",
+        "zh": "在河裡釣了小鯽魚。"
+      }
+    ]
+  },
+  "tsuru": {
+    "id": "tsuru",
+    "lemma": "釣る",
+    "reading": "つる",
+    "meaning": "釣（魚）",
+    "pos": "動詞（五段）",
+    "jlpt": "N3",
+    "usage": "魚を釣る（釣魚）",
+    "examples": [
+      {
+        "ja": "父と魚を釣りに行く。",
+        "zh": "和爸爸去釣魚。"
+      }
+    ]
+  },
+  "kawa": {
+    "id": "kawa",
+    "lemma": "川",
+    "reading": "かわ",
+    "meaning": "河川",
+    "pos": "名詞",
+    "jlpt": "N5",
+    "usage": "川で泳ぐ（在河裡游泳）",
+    "examples": [
+      {
+        "ja": "この川はきれいだ。",
+        "zh": "這條河很乾淨。"
+      }
+    ]
+  },
+  "yume": {
+    "id": "yume",
+    "lemma": "夢",
+    "reading": "ゆめ",
+    "meaning": "夢；夢想",
+    "pos": "名詞",
+    "jlpt": "N4",
+    "usage": "夢を見る（做夢）、夢がかなう（夢想成真）",
+    "examples": [
+      {
+        "ja": "昨日、変な夢を見た。",
+        "zh": "昨天做了一個奇怪的夢。"
+      }
+    ]
+  },
+  "ima": {
+    "id": "ima",
+    "lemma": "今",
+    "reading": "いま",
+    "meaning": "現在",
+    "pos": "名詞",
+    "jlpt": "N5",
+    "usage": "今も（至今仍）",
+    "examples": [
+      {
+        "ja": "今、何時ですか。",
+        "zh": "現在幾點？"
+      }
+    ]
+  },
+  "meguru": {
+    "id": "meguru",
+    "lemma": "巡る",
+    "reading": "めぐる",
+    "meaning": "環繞、循環、縈繞",
+    "pos": "動詞（五段）",
+    "jlpt": "N1",
+    "usage": "季節が巡る（季節更迭）",
+    "examples": [
+      {
+        "ja": "季節は巡り、また春が来た。",
+        "zh": "季節輪轉，春天又來了。"
+      }
+    ]
+  },
+  "wasureru": {
+    "id": "wasureru",
+    "lemma": "忘れる",
+    "reading": "わすれる",
+    "meaning": "忘記",
+    "pos": "動詞（一段）",
+    "jlpt": "N5",
+    "usage": "可能形：忘れられる；想忘記：忘れたい",
+    "examples": [
+      {
+        "ja": "傘を忘れた。",
+        "zh": "忘了帶傘。"
+      }
+    ]
+  },
+  "furusato": {
+    "id": "furusato",
+    "lemma": "故郷",
+    "reading": "こきょう",
+    "meaning": "故鄉",
+    "pos": "名詞",
+    "jlpt": "N3",
+    "usage": "故郷に帰る（回故鄉）",
+    "examples": [
+      {
+        "ja": "故郷の母に電話した。",
+        "zh": "打電話給故鄉的媽媽。"
+      }
+    ],
+    "note": "字典讀音是「こきょう」，這首歌讀作「ふるさと」。和語讀法更有情感，歌詞中很常見。"
+  },
+  "kokorozashi": {
+    "id": "kokorozashi",
+    "lemma": "志",
+    "reading": "こころざし",
+    "meaning": "志向、抱負",
+    "pos": "名詞",
+    "jlpt": "N1",
+    "usage": "志を持つ（懷抱志向）",
+    "examples": [
+      {
+        "ja": "志を持って努力する。",
+        "zh": "懷抱志向努力。"
+      }
+    ]
+  },
+  "hatasu": {
+    "id": "hatasu",
+    "lemma": "果たす",
+    "reading": "はたす",
+    "meaning": "完成、實現（任務、約定）",
+    "pos": "動詞（五段）",
+    "jlpt": "N2",
+    "usage": "約束を果たす（履行約定）",
+    "examples": [
+      {
+        "ja": "やっと約束を果たした。",
+        "zh": "終於履行了約定。"
+      }
+    ]
+  },
+  "itsu": {
+    "id": "itsu",
+    "lemma": "いつ",
+    "reading": "いつ",
+    "meaning": "什麼時候",
+    "pos": "代名詞",
+    "jlpt": "N5",
+    "usage": "いつか、いつの日か（總有一天）",
+    "examples": [
+      {
+        "ja": "いつ日本に来ましたか。",
+        "zh": "你什麼時候來日本的？"
+      }
+    ]
+  },
+  "hi": {
+    "id": "hi",
+    "lemma": "日",
+    "reading": "ひ",
+    "meaning": "日子；太陽",
+    "pos": "名詞",
+    "jlpt": "N5",
+    "usage": "その日（那天）",
+    "examples": [
+      {
+        "ja": "その日はとても寒かった。",
+        "zh": "那天非常冷。"
+      }
+    ]
+  },
+  "kaeru": {
+    "id": "kaeru",
+    "lemma": "帰る",
+    "reading": "かえる",
+    "meaning": "回去、回家",
+    "pos": "動詞（五段）",
+    "jlpt": "N5",
+    "usage": "雖然以「る」結尾，但屬於五段動詞：帰らない、帰ります。",
+    "examples": [
+      {
+        "ja": "もう家に帰ろう。",
+        "zh": "回家吧。"
+      }
+    ]
+  },
+  "aoi": {
+    "id": "aoi",
+    "lemma": "青い",
+    "reading": "あおい",
+    "meaning": "藍的；（山、草木）青翠的",
+    "pos": "形容詞",
+    "jlpt": "N5",
+    "usage": "日語的「青」也包含綠色：青信号（綠燈）、青い山。",
+    "examples": [
+      {
+        "ja": "空が青い。",
+        "zh": "天空很藍。"
+      }
+    ]
+  },
+  "mizu": {
+    "id": "mizu",
+    "lemma": "水",
+    "reading": "みず",
+    "meaning": "水",
+    "pos": "名詞",
+    "jlpt": "N5",
+    "usage": "水を飲む（喝水）",
+    "examples": [
+      {
+        "ja": "水を一杯ください。",
+        "zh": "請給我一杯水。"
+      }
+    ]
+  },
+  "kiyoi": {
+    "id": "kiyoi",
+    "lemma": "清い",
+    "reading": "きよい",
+    "meaning": "清澈、純潔",
+    "pos": "形容詞",
+    "jlpt": "N1",
+    "usage": "書面語，口語多用「きれい」。",
+    "examples": [
+      {
+        "ja": "清い川の流れ",
+        "zh": "清澈的河流"
+      }
+    ]
+  },
+  "yuuyake": {
+    "id": "yuuyake",
+    "lemma": "夕焼け",
+    "reading": "ゆうやけ",
+    "meaning": "晚霞",
+    "pos": "名詞",
+    "jlpt": "N3",
+    "usage": "夕焼け空（晚霞滿天）",
+    "examples": [
+      {
+        "ja": "夕焼けがきれいだ。",
+        "zh": "晚霞好美。"
+      }
+    ]
+  },
+  "kaerimichi": {
+    "id": "kaerimichi",
+    "lemma": "帰り道",
+    "reading": "かえりみち",
+    "meaning": "回家的路、歸途",
+    "pos": "名詞",
+    "jlpt": "N3",
+    "usage": "「帰り（回去）」＋「道（路）」。",
+    "examples": [
+      {
+        "ja": "帰り道にコンビニに寄った。",
+        "zh": "回家路上順道去了便利商店。"
+      }
+    ]
+  },
+  "kimi": {
+    "id": "kimi",
+    "lemma": "君",
+    "reading": "きみ",
+    "meaning": "你",
+    "pos": "代名詞",
+    "jlpt": "N4",
+    "usage": "對平輩或晚輩使用。歌詞中非常常見，帶有親密感。",
+    "examples": [
+      {
+        "ja": "君の名前は？",
+        "zh": "你叫什麼名字？"
+      }
+    ]
+  },
+  "koe": {
+    "id": "koe",
+    "lemma": "声",
+    "reading": "こえ",
+    "meaning": "（人或動物的）聲音",
+    "pos": "名詞",
+    "jlpt": "N5",
+    "usage": "大きい声（大聲）",
+    "examples": [
+      {
+        "ja": "大きい声で話してください。",
+        "zh": "請大聲說話。"
+      }
+    ]
+  },
+  "omoidasu": {
+    "id": "omoidasu",
+    "lemma": "思い出す",
+    "reading": "おもいだす",
+    "meaning": "想起",
+    "pos": "動詞（五段）",
+    "jlpt": "N4",
+    "usage": "「思う」＋「出す」。",
+    "examples": [
+      {
+        "ja": "子供のころを思い出す。",
+        "zh": "想起小時候。"
+      }
+    ]
+  },
+  "mata": {
+    "id": "mata",
+    "lemma": "また",
+    "reading": "また",
+    "meaning": "又、再",
+    "pos": "副詞",
+    "jlpt": "N5",
+    "usage": "また明日（明天見）、またね（再見）",
+    "examples": [
+      {
+        "ja": "また来てください。",
+        "zh": "請再來。"
+      }
+    ]
+  },
+  "ashita": {
+    "id": "ashita",
+    "lemma": "明日",
+    "reading": "あした",
+    "meaning": "明天",
+    "pos": "名詞",
+    "jlpt": "N5",
+    "usage": "明日の朝（明天早上）",
+    "examples": [
+      {
+        "ja": "明日は休みです。",
+        "zh": "明天休假。"
+      }
+    ]
+  },
+  "warau": {
+    "id": "warau",
+    "lemma": "笑う",
+    "reading": "わらう",
+    "meaning": "笑",
+    "pos": "動詞（五段）",
+    "jlpt": "N4",
+    "usage": "にこにこ笑う（笑咪咪）",
+    "examples": [
+      {
+        "ja": "みんなが笑った。",
+        "zh": "大家都笑了。"
+      }
+    ]
+  },
+  "iu": {
+    "id": "iu",
+    "lemma": "言う",
+    "reading": "いう",
+    "meaning": "說",
+    "pos": "動詞（五段）",
+    "jlpt": "N5",
+    "usage": "可能形：言える；過去可能否定：言えなかった（沒能說出口）。",
+    "examples": [
+      {
+        "ja": "ありがとうと言った。",
+        "zh": "說了謝謝。"
+      }
+    ]
+  },
+  "kotoba": {
+    "id": "kotoba",
+    "lemma": "言葉",
+    "reading": "ことば",
+    "meaning": "話語、語言",
+    "pos": "名詞",
+    "jlpt": "N4",
+    "usage": "優しい言葉（溫柔的話）",
+    "examples": [
+      {
+        "ja": "その言葉がうれしかった。",
+        "zh": "那句話讓我很開心。"
+      }
+    ]
+  },
+  "mune": {
+    "id": "mune",
+    "lemma": "胸",
+    "reading": "むね",
+    "meaning": "胸口；內心",
+    "pos": "名詞",
+    "jlpt": "N3",
+    "usage": "胸が痛い（心痛）、胸がいっぱい（百感交集）",
+    "examples": [
+      {
+        "ja": "胸がドキドキする。",
+        "zh": "心臟怦怦跳。"
+      }
+    ]
+  },
+  "naka": {
+    "id": "naka",
+    "lemma": "中",
+    "reading": "なか",
+    "meaning": "裡面、中間",
+    "pos": "名詞",
+    "jlpt": "N5",
+    "usage": "〜の中で（在…之中）",
+    "examples": [
+      {
+        "ja": "かばんの中に本がある。",
+        "zh": "包包裡有書。"
+      }
+    ]
+  },
+  "yureru": {
+    "id": "yureru",
+    "lemma": "揺れる",
+    "reading": "ゆれる",
+    "meaning": "搖晃、動搖",
+    "pos": "動詞（一段）",
+    "jlpt": "N3",
+    "usage": "心が揺れる（內心動搖）",
+    "examples": [
+      {
+        "ja": "地震で家が揺れた。",
+        "zh": "因為地震，房子搖晃了。"
+      }
+    ]
+  },
+  "unmei": {
+    "id": "unmei",
+    "lemma": "運命",
+    "reading": "うんめい",
+    "meaning": "命運",
+    "pos": "名詞",
+    "jlpt": "N2",
+    "usage": "運命の人（命中注定的人）",
+    "examples": [
+      {
+        "ja": "運命の出会いだった。",
+        "zh": "那是命中注定的相遇。"
+      }
+    ],
+    "note": "字典讀音是「うんめい」，歌詞中唱作「さだめ」。這種用漢字表達意思、另外配上讀音的寫法叫「當て字」，日文歌詞裡很常見。"
+  },
+  "shinjiru": {
+    "id": "shinjiru",
+    "lemma": "信じる",
+    "reading": "しんじる",
+    "meaning": "相信",
+    "pos": "動詞（一段）",
+    "jlpt": "N3",
+    "usage": "〜を信じる（相信…）",
+    "examples": [
+      {
+        "ja": "君を信じている。",
+        "zh": "我相信你。"
+      }
+    ]
+  },
+  "au": {
+    "id": "au",
+    "lemma": "会う",
+    "reading": "あう",
+    "meaning": "見面、遇見",
+    "pos": "動詞（五段）",
+    "jlpt": "N5",
+    "usage": "人に会う（助詞用「に」）；可能形：会える。",
+    "examples": [
+      {
+        "ja": "駅で友達に会った。",
+        "zh": "在車站遇到朋友。"
+      }
+    ]
+  },
+  "sukoshi": {
+    "id": "sukoshi",
+    "lemma": "少し",
+    "reading": "すこし",
+    "meaning": "一點、稍微",
+    "pos": "副詞",
+    "jlpt": "N5",
+    "usage": "少しだけ（只有一點點）",
+    "examples": [
+      {
+        "ja": "少し待ってください。",
+        "zh": "請稍等一下。"
+      }
+    ]
+  },
+  "dake": {
+    "id": "dake",
+    "lemma": "だけ",
+    "reading": "だけ",
+    "meaning": "只、僅僅",
+    "pos": "副助詞",
+    "jlpt": "N5",
+    "usage": "名詞／數量＋だけ",
+    "examples": [
+      {
+        "ja": "一つだけください。",
+        "zh": "只要一個。"
+      }
+    ]
+  },
+  "kawaru": {
+    "id": "kawaru",
+    "lemma": "変わる",
+    "reading": "かわる",
+    "meaning": "改變、變化",
+    "pos": "動詞（五段）",
+    "jlpt": "N4",
+    "usage": "自動詞；他動詞是「変える」。",
+    "examples": [
+      {
+        "ja": "町の様子が変わった。",
+        "zh": "城鎮的樣子變了。"
+      }
+    ]
+  },
+  "namida": {
+    "id": "namida",
+    "lemma": "涙",
+    "reading": "なみだ",
+    "meaning": "眼淚",
+    "pos": "名詞",
+    "jlpt": "N3",
+    "usage": "涙が出る（流淚）",
+    "examples": [
+      {
+        "ja": "うれしくて涙が出た。",
+        "zh": "高興得流下眼淚。"
+      }
+    ]
+  },
+  "koboreru": {
+    "id": "koboreru",
+    "lemma": "こぼれる",
+    "reading": "こぼれる",
+    "meaning": "溢出、灑落",
+    "pos": "動詞（一段）",
+    "jlpt": "N2",
+    "usage": "涙がこぼれる（淚水落下）",
+    "examples": [
+      {
+        "ja": "コーヒーがこぼれた。",
+        "zh": "咖啡灑出來了。"
+      }
+    ]
+  },
+  "mae": {
+    "id": "mae",
+    "lemma": "前",
+    "reading": "まえ",
+    "meaning": "前面；之前",
+    "pos": "名詞",
+    "jlpt": "N5",
+    "usage": "〜前に（在…之前）",
+    "examples": [
+      {
+        "ja": "駅の前で待っている。",
+        "zh": "在車站前面等。"
+      }
+    ]
+  },
+  "sora": {
+    "id": "sora",
+    "lemma": "空",
+    "reading": "そら",
+    "meaning": "天空",
+    "pos": "名詞",
+    "jlpt": "N4",
+    "usage": "青い空（藍天）",
+    "examples": [
+      {
+        "ja": "空がきれいだ。",
+        "zh": "天空好美。"
+      }
+    ]
+  },
+  "miageru": {
+    "id": "miageru",
+    "lemma": "見上げる",
+    "reading": "みあげる",
+    "meaning": "抬頭看、仰望",
+    "pos": "動詞（一段）",
+    "jlpt": "N2",
+    "usage": "「見る」＋「上げる」。",
+    "examples": [
+      {
+        "ja": "夜空を見上げた。",
+        "zh": "抬頭仰望夜空。"
+      }
+    ]
+  },
+  "kono": {
+    "id": "kono",
+    "lemma": "この",
+    "reading": "この",
+    "meaning": "這個",
+    "pos": "連體詞",
+    "jlpt": "N5",
+    "usage": "この〜（這個…）",
+    "examples": [
+      {
+        "ja": "この本は面白い。",
+        "zh": "這本書很有趣。"
+      }
+    ]
+  },
+  "merodii": {
+    "id": "merodii",
+    "lemma": "メロディー",
+    "reading": "メロディー",
+    "meaning": "旋律",
+    "pos": "名詞",
+    "jlpt": null,
+    "usage": "外來語，來自英文 melody。",
+    "examples": [
+      {
+        "ja": "きれいなメロディーの曲",
+        "zh": "旋律優美的曲子"
+      }
+    ]
+  },
+  "todokeru": {
+    "id": "todokeru",
+    "lemma": "届ける",
+    "reading": "とどける",
+    "meaning": "送到、傳達",
+    "pos": "動詞（一段）",
+    "jlpt": "N3",
+    "usage": "気持ちを届ける（傳達心意）",
+    "examples": [
+      {
+        "ja": "荷物を届けます。",
+        "zh": "我會把包裹送過去。"
+      }
+    ]
+  }
+}
